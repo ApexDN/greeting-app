@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Greeting</title>
+  </head>
+  <body>
+    <h1 id="greeting">Loading...</h1>
+    <a href="/">Go Back</a>
+
+    <script>
+      // GET request to fetch the stored name
+      fetch('/name')
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('greeting').textContent = 'Hello, ' + data.name + '!';
+        });
+    </script>
+  </body>
+</html>
